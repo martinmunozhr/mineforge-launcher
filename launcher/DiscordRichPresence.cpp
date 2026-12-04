@@ -132,9 +132,9 @@ void DiscordRichPresence::updatePlayingMinecraft(const QString& instanceName,
     m_gameRunning = true;
     updatePresence(
         QStringLiteral("Playing %1").arg(instanceName),
-        QStringLiteral("Minecraft %1 · PollyMC-Continued").arg(mcVersion),
+        QStringLiteral("Minecraft %1 · MineForge Launcher").arg(mcVersion),
         QLatin1String(LOGO_URL),
-        QStringLiteral("PollyMC-Continued"),
+        QStringLiteral("MineForge Launcher"),
         QLatin1String(MC_ICON_URL),
         QStringLiteral("Minecraft"),
         startTime);
@@ -143,7 +143,7 @@ void DiscordRichPresence::updatePlayingMinecraft(const QString& instanceName,
 void DiscordRichPresence::updateIdle()
 {
     m_gameRunning = false;
-    updatePresence(QStringLiteral("Idle"), QStringLiteral("In launcher · PollyMC-Continued"));
+    updatePresence(QStringLiteral("Idle"), QStringLiteral("In launcher · MineForge Launcher"));
 }
 
 void DiscordRichPresence::updateBrowsing(const QString& activity)
@@ -151,7 +151,7 @@ void DiscordRichPresence::updateBrowsing(const QString& activity)
     if (m_gameRunning)  // a running game outranks browsing
         return;
     auto what = activity.isEmpty() ? QStringLiteral("Looking for mods") : activity;
-    updatePresence(QStringLiteral("Browsing"), QStringLiteral("%1 · PollyMC-Continued").arg(what));
+    updatePresence(QStringLiteral("Browsing"), QStringLiteral("%1 · MineForge Launcher").arg(what));
 }
 
 void DiscordRichPresence::browsingClosed()

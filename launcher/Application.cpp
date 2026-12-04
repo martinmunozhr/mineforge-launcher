@@ -735,6 +735,13 @@ Application::Application(int& argc, char** argv) : QApplication(argc, argv)
             m_settings->set("AppearanceMigrated", true);
         }
 
+        // MineForge: switch to the MineForge theme once, also for settings carried over from PollyMC
+        m_settings->registerSetting("MineForgeThemeApplied", false);
+        if (!m_settings->get("MineForgeThemeApplied").toBool()) {
+            m_settings->set("ApplicationTheme", QStringLiteral("mineforge"));
+            m_settings->set("MineForgeThemeApplied", true);
+        }
+
         // Remembered state
         m_settings->registerSetting("LastUsedGroupForNewInstance", QString());
 
@@ -1453,12 +1460,7 @@ bool Application::createSetupWizard()
         if (!validIcons)
             settings()->set("IconTheme", QString("pe_colored"));
         if (!validWidgets) {
-#if defined(Q_OS_WIN32) && QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
-            const QString style =
-                QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Dark ? QStringLiteral("dark") : QStringLiteral("bright");
-#else
-            const QString style = QStringLiteral("system");
-#endif
+            const QString style = QStringLiteral("mineforge");
 
             settings()->set("ApplicationTheme", style);
         }

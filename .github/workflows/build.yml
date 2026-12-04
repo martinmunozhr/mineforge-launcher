@@ -473,12 +473,12 @@ jobs:
           VERSION="${{ needs.skip-check.outputs.version }}"
 
           # Fail if the installer name placeholder no longer matches.
-          if ! grep -q 'PollyMC-Continued-[^ ]*-Setup' pollymc_installer.nsi; then
-            echo "::error::Expected placeholder 'PollyMC-Continued-*-Setup' not found in pollymc_installer.nsi"
+          if ! grep -q 'MineForge-Launcher-[^ ]*-Setup' pollymc_installer.nsi; then
+            echo "::error::Expected placeholder 'MineForge-Launcher-*-Setup' not found in pollymc_installer.nsi"
             exit 1
           fi
 
-          sed "s/PollyMC-Continued-[^ ]*-Setup/PollyMC-Continued-${VERSION}-Windows-Setup/" \
+          sed "s/MineForge-Launcher-[^ ]*-Setup/MineForge-Launcher-${VERSION}-Windows-Setup/" \
             pollymc_installer.nsi > pollymc_installer_versioned.nsi
 
           # NSIS plugin folders vary between MSYS2 builds: register each with its target switch.
@@ -512,12 +512,12 @@ jobs:
             "-DVERSION=${VERSION}" \
             "pollymc_installer_versioned.nsi"
 
-          ls -la PollyMC-Continued-*-Setup.exe || (echo "ERROR: Installer not found!" && exit 1)
+          ls -la MineForge-Launcher-*-Setup.exe || (echo "ERROR: Installer not found!" && exit 1)
 
       - name: Smoke-test installed binary (missing DLLs + startup + crash codes)
         shell: powershell
         run: |
-          $installer = Get-ChildItem -Path "$env:GITHUB_WORKSPACE" -Filter "PollyMC-Continued-*-Setup.exe" | Select-Object -First 1
+          $installer = Get-ChildItem -Path "$env:GITHUB_WORKSPACE" -Filter "MineForge-Launcher-*-Setup.exe" | Select-Object -First 1
           if (-not $installer) { throw "No installer found at $env:GITHUB_WORKSPACE" }
 
           $installDir = Join-Path $env:RUNNER_TEMP "PollyMC-Test"
@@ -527,7 +527,7 @@ jobs:
 
           $exePath = Join-Path $installDir "pollymc.exe"
           if (-not (Test-Path $exePath)) {
-            $exePath = Join-Path $installDir "PollyMC-Continued" "pollymc.exe"
+            $exePath = Join-Path $installDir "MineForge Launcher" "pollymc.exe"
           }
           if (-not (Test-Path $exePath)) { throw "pollymc.exe not found after installation" }
           $exeDir = Split-Path -Parent $exePath
@@ -610,14 +610,14 @@ jobs:
           # manifest.txt lists the top-level entries the updater installs.
           find . -mindepth 1 -maxdepth 1 -printf '%P\n' | sort > manifest.txt
           "/c/Program Files/7-Zip/7z.exe" a \
-            "../PollyMC-Continued-${VERSION}-Windows-portable.zip" .
+            "../MineForge-Launcher-${VERSION}-Windows-portable.zip" .
           cd ..
-          ls -la PollyMC-Continued-*-Windows-portable.zip || (echo "ERROR: Zip not found!" && exit 1)
+          ls -la MineForge-Launcher-*-Windows-portable.zip || (echo "ERROR: Zip not found!" && exit 1)
 
       - name: Smoke-test portable package (the artifact users run on Winlator & co.)
         shell: powershell
         run: |
-          $zip = Get-ChildItem -Path "$env:GITHUB_WORKSPACE" -Filter "PollyMC-Continued-*-Windows-portable.zip" | Select-Object -First 1
+          $zip = Get-ChildItem -Path "$env:GITHUB_WORKSPACE" -Filter "MineForge-Launcher-*-Windows-portable.zip" | Select-Object -First 1
           if (-not $zip) { throw "Portable zip not found" }
 
           $portableDir = Join-Path $env:RUNNER_TEMP "PollyMC-Portable-Test"
@@ -672,8 +672,8 @@ jobs:
           name: MineForge-Launcher-Windows
           retention-days: 30
           path: |
-            PollyMC-Continued-*-Setup.exe
-            PollyMC-Continued-*-Windows-portable.zip
+            MineForge-Launcher-*-Setup.exe
+            MineForge-Launcher-*-Windows-portable.zip
           if-no-files-found: error
 
 

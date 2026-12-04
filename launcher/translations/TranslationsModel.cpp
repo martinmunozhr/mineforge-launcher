@@ -36,6 +36,8 @@
 
 #include "TranslationsModel.h"
 
+#include <cstring>
+
 #include <QCoreApplication>
 #include <QDebug>
 #include <QDir>
@@ -155,6 +157,31 @@ struct Language {
     FileType localFileType = FileType::NONE;
 };
 
+
+namespace {
+// MineForge: shows the MineForge name instead of "PollyMC-Continued" in every UI string,
+// translated or not. Wraps the app translator and is installed with the highest priority.
+class BrandingTranslator : public QTranslator {
+   public:
+    explicit BrandingTranslator(QTranslator* inner) : m_inner(inner) {}
+    bool isEmpty() const override { return false; }
+    QString translate(const char* context, const char* sourceText, const char* disambiguation, int n) const override
+    {
+        QString result = m_inner ? m_inner->translate(context, sourceText, disambiguation, n) : QString();
+        if (result.isEmpty()) {
+            if (!sourceText || !std::strstr(sourceText, "PollyMC-Continued"))
+                return QString();
+            result = QString::fromUtf8(sourceText);
+        }
+        result.replace(QStringLiteral("PollyMC-Continued"), BuildConfig.LAUNCHER_DISPLAYNAME);
+        return result;
+    }
+
+   private:
+    QTranslator* m_inner;
+};
+}  // namespace
+
 struct TranslationsModel::Private {
     QDir m_dir;
 
@@ -164,6 +191,7 @@ struct TranslationsModel::Private {
     QString m_selectedLanguage = defaultLangCode;
     std::unique_ptr<QTranslator> m_qt_translator;
     std::unique_ptr<QTranslator> m_app_translator;
+    std::unique_ptr<QTranslator> m_brand_translator;
 
     Net::Download* m_index_task;
     QString m_downloadingTranslation;
@@ -603,6 +631,10 @@ bool TranslationsModel::selectLanguage(QString key)
     }
 
     // uninstall existing translators if there are any
+    if (d->m_brand_translator) {
+        QCoreApplication::removeTranslator(d->m_brand_translator.get());
+        d->m_brand_translator.reset();
+    }
     if (d->m_app_translator) {
         QCoreApplication::removeTranslator(d->m_app_translator.get());
         d->m_app_translator.reset();
@@ -623,6 +655,8 @@ bool TranslationsModel::selectLanguage(QString key)
     // if it's the default UI language, finish
     if (langCode == defaultLangCode) {
         d->m_selectedLanguage = langCode;
+        d->m_brand_translator.reset(new BrandingTranslator(d->m_app_translator.get()));
+        QCoreApplication::installTranslator(d->m_brand_translator.get());
         return true;
     }
 
@@ -672,6 +706,10 @@ bool TranslationsModel::selectLanguage(QString key)
         }
     } else {
         d->m_app_translator.reset();
+    }
+    {
+        d->m_brand_translator.reset(new BrandingTranslator(d->m_app_translator.get()));
+        QCoreApplication::installTranslator(d->m_brand_translator.get());
     }
     d->m_selectedLanguage = langCode;
     return successful;

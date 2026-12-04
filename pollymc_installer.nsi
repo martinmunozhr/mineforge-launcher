@@ -1,4 +1,5 @@
 !include "MUI2.nsh"
+Unicode true
 
 ; BUILD_DIR can be passed on the command line: makensis /DBUILD_DIR=C:\build pollymc_installer.nsi
 !ifndef BUILD_DIR
@@ -9,9 +10,9 @@
     !define VERSION "9.0.0"
 !endif
 
-Name "PollyMC-Continued"
-OutFile "PollyMC-Continued-9.0.0-Setup.exe"
-InstallDir "$PROGRAMFILES64\PollyMC-Continued"
+Name "MineForge Launcher"
+OutFile "MineForge-Launcher-9.0.0-Setup.exe"
+InstallDir "$PROGRAMFILES64\MineForge Launcher"
 RequestExecutionLevel admin
 
 ; A locked file must not be skippable: "Ignore" used to leave a half-old, half-new install.
@@ -21,17 +22,17 @@ Var IsUpgrade
 
 Function .onInit
     StrCpy $IsUpgrade 0
-    ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "UninstallString"
+    ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "UninstallString"
     StrCmp $0 "" done
 
     ; Old installation found - ask to upgrade
-    MessageBox MB_YESNO "PollyMC-Continued is already installed. Do you want to upgrade?$\n$\nYour settings and instances will be kept." IDYES upgrade
+    MessageBox MB_YESNO "MineForge Launcher ya está instalado. ¿Querés actualizarlo?$\n$\nTu configuración y tus instancias se conservan." IDYES upgrade
     Abort
 
     upgrade:
         StrCpy $IsUpgrade 1
         ; Upgrade where it is actually installed (custom $INSTDIR is remembered in the registry)
-        ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "InstallLocation"
+        ReadRegStr $0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "InstallLocation"
         StrCmp $0 "" done
         StrCpy $INSTDIR $0
     done:
@@ -74,11 +75,11 @@ FunctionEnd
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\pollymc.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "Launch PollyMC-Continued"
+!define MUI_FINISHPAGE_RUN_TEXT "Abrir MineForge Launcher"
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
-!insertmacro MUI_LANGUAGE "English"
+!insertmacro MUI_LANGUAGE "Spanish"
 
 Section "Install"
     StrCmp $IsUpgrade 1 0 +2
@@ -86,28 +87,28 @@ Section "Install"
     SetOutPath "$INSTDIR"
     File /r "${BUILD_DIR}\*.*"
 
-    CreateDirectory "$SMPROGRAMS\PollyMC-Continued"
-    CreateShortcut "$SMPROGRAMS\PollyMC-Continued\PollyMC-Continued.lnk" "$INSTDIR\pollymc.exe"
-    CreateShortcut "$SMPROGRAMS\PollyMC-Continued\Uninstall.lnk" "$INSTDIR\uninstall.exe"
+    CreateDirectory "$SMPROGRAMS\MineForge Launcher"
+    CreateShortcut "$SMPROGRAMS\MineForge Launcher\MineForge Launcher.lnk" "$INSTDIR\pollymc.exe"
+    CreateShortcut "$SMPROGRAMS\MineForge Launcher\Uninstall.lnk" "$INSTDIR\uninstall.exe"
     IfSilent skip_shortcut
-    MessageBox MB_YESNO "Create a desktop shortcut for PollyMC-Continued?" IDNO skip_shortcut
-    CreateShortcut "$DESKTOP\PollyMC-Continued.lnk" "$INSTDIR\pollymc.exe"
+    MessageBox MB_YESNO "¿Crear un acceso directo de MineForge Launcher en el escritorio?" IDNO skip_shortcut
+    CreateShortcut "$DESKTOP\MineForge Launcher.lnk" "$INSTDIR\pollymc.exe"
     skip_shortcut:
 
     WriteUninstaller "$INSTDIR\uninstall.exe"
 
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "DisplayName" "PollyMC-Continued"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "UninstallString" "$\"$INSTDIR\uninstall.exe$\""
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "InstallLocation" "$INSTDIR"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "DisplayVersion" "${VERSION}"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "Publisher" "PollyMC-Continued Contributors"
-    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "NoModify" 1
-    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued" "NoRepair" 1
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "DisplayName" "MineForge Launcher"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "UninstallString" "$\"$INSTDIR\uninstall.exe$\""
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "InstallLocation" "$INSTDIR"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "DisplayVersion" "${VERSION}"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "Publisher" "MineForge Launcher (basado en PollyMC Continued)"
+    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "NoModify" 1
+    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher" "NoRepair" 1
 SectionEnd
 
 Section "Uninstall"
     RMDir /r "$INSTDIR"
-    Delete "$DESKTOP\PollyMC-Continued.lnk"
-    RMDir /r "$SMPROGRAMS\PollyMC-Continued"
-    DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\PollyMC-Continued"
+    Delete "$DESKTOP\MineForge Launcher.lnk"
+    RMDir /r "$SMPROGRAMS\MineForge Launcher"
+    DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\MineForge Launcher"
 SectionEnd

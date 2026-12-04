@@ -43,7 +43,7 @@ constexpr qreal LogoTop = 56;
 constexpr qreal BarLeft = 80;
 constexpr qreal BarTop = 214;
 constexpr qreal BarHeight = 4;
-const QColor Accent(0x8A, 0xCA, 0x00);  // the green of the logo
+const QColor Accent(0xD6, 0x30, 0x7F);  // MineForge pink
 }  // namespace
 
 SplashScreen::SplashScreen(QWidget* parent) : QWidget(parent, Qt::SplashScreen | Qt::FramelessWindowHint)
@@ -52,7 +52,7 @@ SplashScreen::SplashScreen(QWidget* parent) : QWidget(parent, Qt::SplashScreen |
     setFixedSize(Width, Height);
     // never a black rectangle: even before the first paint the window has the splash's own background
     QPalette pal = palette();
-    pal.setColor(QPalette::Window, QColor(0x17, 0x1A, 0x17));
+    pal.setColor(QPalette::Window, QColor(0x15, 0x0A, 0x2B));
     setPalette(pal);
     setAutoFillBackground(true);
     // we paint every pixel ourselves: tell Qt not to clear the window to the system colour first
@@ -134,7 +134,7 @@ void SplashScreen::ensureBase()
         return;
     }
     m_base.setDevicePixelRatio(ratio);
-    m_base.fill(QColor(0x17, 0x1A, 0x17));
+    m_base.fill(QColor(0x15, 0x0A, 0x2B));
 
     QPainter p(&m_base);
     p.setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform | QPainter::TextAntialiasing);
@@ -142,8 +142,8 @@ void SplashScreen::ensureBase()
 
     // background: deep charcoal with a faint green cast, then a glow behind the logo
     QLinearGradient bg(0, 0, 0, Height);
-    bg.setColorAt(0.0, QColor(0x20, 0x26, 0x20));
-    bg.setColorAt(1.0, QColor(0x11, 0x13, 0x11));
+    bg.setColorAt(0.0, QColor(0x24, 0x10, 0x4A));
+    bg.setColorAt(1.0, QColor(0x0F, 0x06, 0x20));
     p.fillRect(r, bg);
 
     QRadialGradient glow(Width / 2.0, LogoTop + LogoWidth / 6, 210);
@@ -224,8 +224,9 @@ void SplashScreen::paintEvent(QPaintEvent*)
         p.drawRoundedRect(fill.adjusted(-1, -3, 1, 3), BarHeight, BarHeight);
 
         QLinearGradient g(fill.left(), 0, fill.right(), 0);
-        g.setColorAt(0.0, QColor(0x5C, 0x8F, 0x00));
-        g.setColorAt(1.0, QColor(0xB8, 0xF2, 0x3C));
+        g.setColorAt(0.0, QColor(0xD6, 0x30, 0x7F));
+        g.setColorAt(0.5, QColor(0x7C, 0x4A, 0xB5));
+        g.setColorAt(1.0, QColor(0x1E, 0xC8, 0xDC));
         p.setBrush(g);
         p.drawRoundedRect(fill, BarHeight / 2, BarHeight / 2);
 

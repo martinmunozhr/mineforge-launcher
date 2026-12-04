@@ -35,7 +35,7 @@ class DiscordRichPresence : public QObject {
     void updatePresence(const QString& details,
                         const QString& state,
                         const QString& largeImageKey  = QLatin1String(LOGO_URL),
-                        const QString& largeImageText = QStringLiteral("PollyMC-Continued"),
+                        const QString& largeImageText = QStringLiteral("MineForge Launcher"),
                         const QString& smallImageKey  = QString(),
                         const QString& smallImageText = QString(),
                         qint64         startTimeSecs  = 0);
@@ -102,7 +102,7 @@ class DiscordRichPresence : public QObject {
         QString details;
         QString state;
         QString largeImageKey  = QLatin1String(LOGO_URL);
-        QString largeImageText = QStringLiteral("PollyMC-Continued");
+        QString largeImageText = QStringLiteral("MineForge Launcher");
         QString smallImageKey;
         QString smallImageText;
         qint64  startTimeSecs  = 0;
