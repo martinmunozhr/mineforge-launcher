@@ -9,12 +9,14 @@ on:
       - "translations/**"
       - ".github/workflows/**"
       - "**/*.md"
+      - "docs/**"
   pull_request:
     branches: [main]
     paths-ignore:
       - "translations/**"
       - ".github/workflows/**"
       - "**/*.md"
+      - "docs/**"
   workflow_dispatch:
 
 permissions:
