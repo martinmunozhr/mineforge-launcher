@@ -677,6 +677,30 @@ jobs:
           if-no-files-found: error
 
 
+
+  release-windows:
+    name: Release (Windows)
+    needs: [skip-check, build-windows]
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build-windows.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MineForge-Launcher-Windows
+          path: dist
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ls -la dist
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "MineForge Launcher $GITHUB_REF_NAME" \
+            --notes "Instalador de MineForge Launcher para Windows. Bajá el archivo que termina en Windows-Setup.exe y abrilo con doble clic. El .zip es la versión portable, que no necesita instalación. Basado en PollyMC Continued (GPL-3.0)."
+
   build-linux:
     name: Linux (.deb + tarball)
     needs: [skip-check]
