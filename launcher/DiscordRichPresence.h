@@ -111,9 +111,9 @@ class DiscordRichPresence : public QObject {
 
     QJsonObject buildActivityJson() const;
 
-    static constexpr const char* APP_ID = "1553275360358047766";
+    static constexpr const char* APP_ID = "1578593176900599938";  // MineForge Discord app
     // Discord fetches external image URLs itself, so the logo shows even if no art assets are uploaded to the portal
-    static constexpr const char* LOGO_URL = "pollymc";
+    static constexpr const char* LOGO_URL = "https://raw.githubusercontent.com/martinmunozhr/mineforge-launcher/release/docs/mineforge-icono.png";
     // Same trick for the in-game badge, so the portal's Art Assets page is never required
-    static constexpr const char* MC_ICON_URL = "minecraft";
+    static constexpr const char* MC_ICON_URL = "";  // no small badge in the MineForge app
 };
